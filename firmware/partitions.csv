@@ -1,0 +1,10 @@
+# Name,   Type, SubType, Offset,   Size,     Flags
+# Hermes charm 1.1.0+: two app slots for OTA from the Pi bridge (rollback bootloader).
+# NVS MUST stay at 0x9000 / 0x6000 (holds the saved Wi-Fi list, bridge URL, charm key and cert pin):
+# boards that came from the 1.0.x factory layout keep their settings across the 1.1.0 USB flash.
+nvs,      data, nvs,     0x9000,   0x6000,
+otadata,  data, ota,     0xf000,   0x2000,
+phy_init, data, phy,     0x11000,  0x1000,
+ota_0,    app,  ota_0,   0x20000,  0x500000,
+ota_1,    app,  ota_1,   0x520000, 0x500000,
+storage,  data, spiffs,  0xa20000, 0x100000,

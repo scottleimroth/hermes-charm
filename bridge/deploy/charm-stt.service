@@ -1,0 +1,48 @@
+# /etc/systemd/system/charm-stt.service  (installed by deploy/install-stt.sh)
+# Local speech-to-text for the charm. Loopback only; the bridge is the only client. Keeps no audio.
+[Unit]
+Description=Hermes charm speech-to-text (faster-whisper, loopback only)
+After=network.target
+
+[Service]
+Type=simple
+User=charmstt
+Group=charmstt
+WorkingDirectory=/opt/charm-stt
+Environment=CHARM_STT_MODEL=/opt/charm-stt/models/base
+Environment=CHARM_STT_THREADS=3
+Environment=CHARM_STT_BEAM=3
+Environment=HF_HUB_OFFLINE=1
+ExecStart=/opt/charm-stt/.venv/bin/python /opt/charm-stt/charm_stt.py
+Restart=on-failure
+RestartSec=5
+Nice=10
+CPUQuota=200%
+MemoryMax=1G
+MemoryHigh=800M
+TasksMax=32
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

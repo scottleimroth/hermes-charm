@@ -1,0 +1,46 @@
+{
+ "agent": {
+  "id": "coder",
+  "name": "Coder",
+  "break_glass": false,
+  "health": "ready"
+ },
+ "messages": [
+  {
+   "id": 3,
+   "agent": "coder",
+   "agent_name": "Coder",
+   "direction": "agent",
+   "kind": "message",
+   "text": "Nightly backup finished \u2014 all green \u2705",
+   "needs_you": false,
+   "created": 1791196934.2974527,
+   "approval": null
+  },
+  {
+   "id": 8,
+   "agent": "coder",
+   "agent_name": "Coder",
+   "direction": "user",
+   "kind": "message",
+   "text": "Why?",
+   "needs_you": false,
+   "created": 1791196934.3842673,
+   "approval": null
+  },
+  {
+   "id": 9,
+   "agent": "coder",
+   "agent_name": "Coder",
+   "direction": "agent",
+   "kind": "reply",
+   "text": "[coder mock] You said: Why?",
+   "needs_you": false,
+   "created": 1791196934.3955793,
+   "approval": null
+  }
+ ],
+ "pending_approval": null,
+ "busy": false,
+ "warning": null
+}

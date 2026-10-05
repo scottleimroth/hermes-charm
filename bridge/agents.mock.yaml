@@ -1,0 +1,10 @@
+# Mock registry: every agent points at the local mock Hermes (charm_bridge.mock_hermes).
+# Box/dev only. Keys: HERMES_KEY_MOCK=mock-hermes-key.
+agents:
+  - {id: mail,    name: Mail,       kind: hermes_gateway, base_url: "http://127.0.0.1:18080/mail",    key_env: HERMES_KEY_MOCK}
+  - {id: research,   name: Research,      kind: hermes_gateway, base_url: "http://127.0.0.1:18080/research",   key_env: HERMES_KEY_MOCK}
+  - {id: coder,     name: Coder,        kind: hermes_gateway, base_url: "http://127.0.0.1:18080/coder",     key_env: HERMES_KEY_MOCK}
+  - {id: home,    name: Home,       kind: hermes_gateway, base_url: "http://127.0.0.1:18080/home",    key_env: HERMES_KEY_MOCK}
+  - {id: notes,    name: Notes,       kind: hermes_gateway, base_url: "http://127.0.0.1:18080/notes",    key_env: HERMES_KEY_MOCK}
+  - {id: writer,     name: Writer, kind: hermes_gateway, base_url: "http://127.0.0.1:18080/writer",     key_env: HERMES_KEY_MOCK}
+  - {id: ops,      name: Ops,   kind: hermes_gateway, base_url: "http://127.0.0.1:18080/ops",      key_env: HERMES_KEY_MOCK}

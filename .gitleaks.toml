@@ -1,0 +1,16 @@
+title = "hermes-charm"
+[allowlist]
+description = "Test fixtures and examples — not real secrets"
+paths = [
+  '''bridge/tests/.*''',
+  '''bridge/scripts/e2e_mock\.py''',
+  '''firmware/test/.*''',
+  '''bridge/deploy/charm-bridge\.env\.example''',
+]
+regexes = [
+  '''test-charm-key-''',
+  '''test-hook-key-''',
+  '''mock-hermes-key''',
+  '''<generated:''',
+  '''replace-me''',
+]

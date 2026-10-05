@@ -1,0 +1,49 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "agent": "ops",
+   "agent_name": "Ops",
+   "direction": "agent",
+   "kind": "approval",
+   "text": "Deploy the hotfix to production now?",
+   "needs_you": true,
+   "created": 1791196934.2580404,
+   "approval": {
+    "id": "ap_8-07NC8Q-RyGXdDp",
+    "risk": "high",
+    "status": "pending",
+    "hold_to_confirm": true
+   }
+  },
+  {
+   "id": 2,
+   "agent": "home",
+   "agent_name": "Home",
+   "direction": "agent",
+   "kind": "question",
+   "text": "Courier offers Saturday 9-11am. Book it?",
+   "needs_you": true,
+   "created": 1791196934.2755487,
+   "approval": {
+    "id": "ap_Hi-TzdsrwvDl3sSV",
+    "risk": "low",
+    "status": "pending",
+    "hold_to_confirm": false
+   }
+  },
+  {
+   "id": 3,
+   "agent": "coder",
+   "agent_name": "Coder",
+   "direction": "agent",
+   "kind": "message",
+   "text": "Nightly backup finished \u2014 all green \u2705",
+   "needs_you": false,
+   "created": 1791196934.2974527,
+   "approval": null
+  }
+ ],
+ "cursor": 3,
+ "more": false
+}

@@ -1,0 +1,16 @@
+# Hermes charm agent registry (dial order = file order).
+#
+# ids must match the firmware dial order (see firmware/main/model.h). base_url / model are EMPTY on purpose: fill them at
+# deploy time from your live Hermes profiles (never invent URLs or keys).
+# Keys are NOT here: key_env names an env var in the root-only 0600 EnvironmentFile.
+#
+# base_url = the Hermes API server root, WITHOUT /v1 (bridge calls {base_url}/v1/chat/completions).
+# kind must be hermes_gateway; LiteLLM URLs are refused (RT-05).
+agents:
+  - {id: mail,    name: Mail,       host_class: linux-host,     kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_MAIL}
+  - {id: research,   name: Research,      host_class: windows-host, kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_RESEARCH}
+  - {id: coder,     name: Coder,        host_class: windows-host, kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_CODER}
+  - {id: home,    name: Home,       host_class: linux-host,     kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_HOME}
+  - {id: notes,    name: Notes,       host_class: linux-host,     kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_NOTES}
+  - {id: writer,     name: Writer, host_class: linux-host,     kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_WRITER}
+  - {id: ops,      name: Ops,   host_class: windows-host, kind: hermes_gateway, base_url: "", model: "", key_env: HERMES_KEY_OPS}

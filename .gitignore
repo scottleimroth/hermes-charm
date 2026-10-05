@@ -1,0 +1,38 @@
+# firmware build / IDF
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig.old
+firmware/.pio/
+firmware/sim/build/
+firmware/sim/out/
+firmware/dist/
+firmware/boot-logs/
+firmware/test/test_json_parse
+firmware/test/test_usb_prov
+firmware/test/test_wifi_list
+
+# bridge
+bridge/.venv/
+**/__pycache__/
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*
+
+# secrets / keys — never commit
+*.env
+!*.env.example
+!bridge/deploy/charm-bridge.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+nvs*.bin
+*factory*backup*
+*credentials*
+*secrets*
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

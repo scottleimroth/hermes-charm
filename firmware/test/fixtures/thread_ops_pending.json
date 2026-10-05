@@ -1,0 +1,34 @@
+{
+ "agent": {
+  "id": "ops",
+  "name": "Ops",
+  "break_glass": false,
+  "health": "ready"
+ },
+ "messages": [
+  {
+   "id": 1,
+   "agent": "ops",
+   "agent_name": "Ops",
+   "direction": "agent",
+   "kind": "approval",
+   "text": "Deploy the hotfix to production now?",
+   "needs_you": true,
+   "created": 1791196934.2580404,
+   "approval": {
+    "id": "ap_8-07NC8Q-RyGXdDp",
+    "risk": "high",
+    "status": "pending",
+    "hold_to_confirm": true
+   }
+  }
+ ],
+ "pending_approval": {
+  "id": "ap_8-07NC8Q-RyGXdDp",
+  "risk": "high",
+  "hold_to_confirm": true,
+  "text": "Deploy the hotfix to production now?"
+ },
+ "busy": false,
+ "warning": null
+}

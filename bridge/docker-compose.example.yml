@@ -1,0 +1,20 @@
+# Example only — fill /config with your agents.yaml and a real env file (never commit secrets).
+services:
+  charm-bridge:
+    build: .
+    ports:
+      - "8443:8443"
+    environment:
+      CHARM_ALLOW_PLAIN_HTTP: "1"   # bring-up only; prefer TLS in production
+      CHARM_CLIENT_TOKEN: "replace-me"
+      CHARM_HOOK_TOKEN: "replace-me-too"
+      CHARM_DEVICE_ALLOWLIST: "aa:bb:cc:dd:ee:ff"
+      CHARM_REGISTRY: /config/agents.yaml
+      CHARM_DB_PATH: /data/inbox.sqlite3
+      # HERMES_KEY_MAIL: ...
+    volumes:
+      - ./agents.yaml:/config/agents.yaml:ro
+      - bridge-data:/data
+  # Optional: charm-stt on the same host (loopback). Prefer the systemd unit in deploy/.
+volumes:
+  bridge-data:

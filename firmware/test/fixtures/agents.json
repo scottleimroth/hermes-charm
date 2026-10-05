@@ -1,0 +1,69 @@
+{
+ "agents": [
+  {
+   "id": "mail",
+   "name": "Mail",
+   "unread": 0,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "unread": 0,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  },
+  {
+   "id": "coder",
+   "name": "Coder",
+   "unread": 0,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  },
+  {
+   "id": "home",
+   "name": "Home",
+   "unread": 1,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  },
+  {
+   "id": "notes",
+   "name": "Notes",
+   "unread": 0,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  },
+  {
+   "id": "writer",
+   "name": "Writer",
+   "unread": 0,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  },
+  {
+   "id": "ops",
+   "name": "Ops",
+   "unread": 1,
+   "needs_you": false,
+   "health": "ready",
+   "break_glass": false,
+   "busy": false
+  }
+ ],
+ "cursor": 9,
+ "time": 1791196934.6171641
+}

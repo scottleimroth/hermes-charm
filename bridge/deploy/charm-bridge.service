@@ -1,0 +1,50 @@
+# /etc/systemd/system/charm-bridge.service  (installed by deploy/install.sh - NOT yet on the Pi)
+# Separate unit from Synapse; crash/restart here never touches Matrix (RT-04).
+[Unit]
+Description=Hermes charm bridge (the Hermes charm <-> Hermes agents)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=charmbridge
+Group=charmbridge
+# root:root 0600 - read by systemd before privileges drop; the bridge cannot read/write it later
+EnvironmentFile=/etc/charm-bridge/charm-bridge.env
+WorkingDirectory=/opt/charm-bridge
+ExecStart=/opt/charm-bridge/.venv/bin/python -m charm_bridge
+Restart=on-failure
+RestartSec=5
+# resource caps (RT-04): single worker, hard memory ceiling
+MemoryMax=200M
+MemoryHigh=160M
+CPUQuota=50%
+TasksMax=64
+# state (SQLite inbox) lives here, owned by charmbridge
+StateDirectory=charm-bridge
+StateDirectoryMode=0700
+UMask=0077
+# hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
