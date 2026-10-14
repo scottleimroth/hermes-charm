@@ -67,7 +67,7 @@ idf.py build
 idf.py -p /dev/ttyACM0 flash monitor   # or COMx on Windows
 ```
 
-On first boot, join the on-screen SoftAP, open the captive page, and enter your Wi-Fi plus bridge URL (default placeholder `https://<BRIDGE_HOST>:8443` — change it).
+On first boot, join the on-screen SoftAP, open the captive page, and enter your Wi-Fi plus bridge URL (default placeholder `https://bridge.local:8443` — change it to your `<BRIDGE_HOST>`).
 
 ### 2. Configure example agents
 

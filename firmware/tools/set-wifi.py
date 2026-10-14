@@ -6,7 +6,7 @@ Secrets come ONLY from environment variables, are never printed, and are never w
     CHARM_WIFI_PASSWORD   Wi-Fi password (set it to "" for an open network)
     (leave both unset for a bridge-only update: the charm keeps its saved networks; firmware >= 1.0.4)
 optional (lets one command do the whole setup instead of the phone hotspot form):
-    CHARM_BRIDGE_URL      default on the charm: https://<BRIDGE_HOST>:8443
+    CHARM_BRIDGE_URL      default on the charm: https://bridge.local:8443
     CHARM_KEY             charm key from the bridge
     CHARM_CERT_FP         bridge cert SHA-256 fingerprint (else the charm asks the operator to trust it)
 

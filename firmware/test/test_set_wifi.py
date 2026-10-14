@@ -45,7 +45,7 @@ class FakeCharm:
                                  "I (2100) charm: Hermes charm 1.0.3, device aa:bb:cc:dd:ee:ff",
                                  f"W (2300) wifi: leaked {SSID} {PASS}",          # must be redacted
                                  "I (3000) net: Wi-Fi trying 1/1: M***i (10 chars)",
-                                 "I (4000) esp_netif_handlers: sta ip: <BRIDGE_HOST>, mask: 255.255.255.0, gw: <BRIDGE_HOST>",
+                                 "I (4000) esp_netif_handlers: sta ip: 192.0.2.57, mask: 255.255.255.0, gw: 192.0.2.1",
                                  "I (4001) net: Wi-Fi connected, got IP *.*.*.57"]
 
     def flush(self):
@@ -64,7 +64,7 @@ env = {"CHARM_WIFI_SSID": SSID, "CHARM_WIFI_PASSWORD": PASS, "CHARM_KEY": KEY}
 
 print("pure helpers")
 check(sw.mask_ssid("MyHomeWiFi") == "M***i (10 chars)", "mask_ssid matches firmware format")
-check(sw.mask_ips("ip <BRIDGE_HOST> gw <BRIDGE_HOST>") == "ip *.*.*.57 gw *.*.*.1", "mask_ips keeps last octet only")
+check(sw.mask_ips("ip 192.0.2.57 gw 198.51.100.1") == "ip *.*.*.57 gw *.*.*.1", "mask_ips keeps last octet only")
 check(sw.validate("x", "short") is not None and sw.validate("x", "") is None and sw.validate("x", "12345678") is None,
       "password length rules")
 check(sw.validate("a" * 33, "12345678") is not None, "ssid length rule")
@@ -85,13 +85,13 @@ print(text)
 check(rc == 0, "exit 0 after got IP")
 check(fake.got == {"ssid": SSID, "password": PASS, "charm_key": KEY}, "charm received the right settings")
 check(SSID not in text and PASS not in text and KEY not in text, "no secret in output")
-check("192.168" not in text and "*.*.*.57" in text, "IPs masked to the last octet")
+check("192.0.2" not in text and "*.*.*.57" in text, "IPs masked to the last octet")
 
 print("bridge-only update")
 fake, out = FakeCharm(), io.StringIO()
-benv = {"CHARM_BRIDGE_URL": "https://<BRIDGE_HOST>:8443", "CHARM_KEY": KEY, "CHARM_CERT_FP": "B8:4F"}
+benv = {"CHARM_BRIDGE_URL": "https://bridge.example:8443", "CHARM_KEY": KEY, "CHARM_CERT_FP": "B8:4F"}
 rc = sw.run(["--port", "COMX", "--watch", "5"], benv, out, opener=fake.opener)
-check(rc == 0 and fake.got == {"bridge_url": "https://<BRIDGE_HOST>:8443", "charm_key": KEY, "cert_fp": "B8:4F"},
+check(rc == 0 and fake.got == {"bridge_url": "https://bridge.example:8443", "charm_key": KEY, "cert_fp": "B8:4F"},
       "bridge-only payload has no ssid/password")
 check(KEY not in out.getvalue() and "bridge settings only" in out.getvalue(), "bridge-only output clean")
 out = io.StringIO()

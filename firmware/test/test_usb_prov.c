@@ -62,15 +62,15 @@ int main(void)
     CHECK(!strcmp(p.ssid, "MyHomeWiFi") && !strcmp(p.pass, "correct horse") && !p.has_key && !p.has_url);
     CHECK(parse_json("{\"ssid\":\"Cafe\",\"password\":\"\"}", &p) == NULL && p.pass[0] == 0);   /* open network */
     CHECK(parse_json("{\"ssid\":\"S\",\"password\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}", &p) == NULL);
-    CHECK(parse_json("{\"ssid\":\"House\",\"password\":\"12345678\",\"bridge_url\":\" https://<BRIDGE_HOST>:8443/ \","
+    CHECK(parse_json("{\"ssid\":\"House\",\"password\":\"12345678\",\"bridge_url\":\" https://bridge.example:8443/ \","
                      "\"charm_key\":\"0123456789abcdef0123456789abcdef\",\"cert_fp\":\"AB:CD\"}", &p) == NULL);
-    CHECK(p.has_url && !strcmp(p.bridge_url, "https://<BRIDGE_HOST>:8443"));
+    CHECK(p.has_url && !strcmp(p.bridge_url, "https://bridge.example:8443"));
     CHECK(p.has_key && p.has_fp && !strcmp(p.cert_fp_raw, "AB:CD"));
     CHECK(parse_json("{\"ssid\":\"Caf\xC3\xA9 5G\",\"password\":\"p@ss w0rd!\"}", &p) == NULL);   /* UTF-8 SSID */
     CHECK(parse_json("{\"ssid\":\"12345678901234567890123456789012\",\"password\":\"12345678\"}", &p) == NULL);
 
     printf("bridge-only update (keeps saved Wi-Fi)\n");
-    CHECK(parse_json("{\"bridge_url\":\"https://<BRIDGE_HOST>:8443\",\"charm_key\":\"0123456789abcdef0123456789abcdef\","
+    CHECK(parse_json("{\"bridge_url\":\"https://bridge.example:8443\",\"charm_key\":\"0123456789abcdef0123456789abcdef\","
                      "\"cert_fp\":\"B8:4F\"}", &p) == NULL);
     CHECK(!p.has_wifi && p.has_url && p.has_key && p.has_fp && p.ssid[0] == 0);
     CHECK(parse_json("{\"charm_key\":\"0123456789abcdef0123456789abcdef\"}", &p) == NULL && !p.has_wifi && p.has_key);

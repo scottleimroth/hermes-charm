@@ -47,3 +47,14 @@ def test_stt_service_is_loopback_only_and_keeps_no_audio():
     src = read("stt", "charm_stt.py")
     assert 'BIND = os.environ.get("CHARM_STT_BIND", "127.0.0.1")' in src
     assert "open(" not in src and "write(pcm" not in src
+
+
+def test_install_requires_bridge_host_and_has_no_lan_default():
+    s = read("deploy", "install.sh")
+    assert "CHARM_BRIDGE_IP" in s and "--bridge-ip" in s
+    assert 'BRIDGE_IP="${CHARM_BRIDGE_IP:-}"' in s
+    assert "bridge host/IP unset" in s
+    hook = read("deploy", "hermes-hook-example.sh")
+    assert "CHARM_BRIDGE_URL:?" in hook
+    assert ":-https://" not in hook and ":-http://" not in hook
+

@@ -17,7 +17,7 @@ idf.py -p PORT flash monitor
 ```
 
 `CHARM_FW_VERSION` lives in `main/charm_settings.h`. Default bridge URL placeholder:
-`https://<BRIDGE_HOST>:8443` (override in the setup portal / NVS).
+`https://bridge.local:8443` (override in the setup portal / NVS with your `<BRIDGE_HOST>`).
 
 ## First-run setup
 

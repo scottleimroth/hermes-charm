@@ -5,7 +5,7 @@
 # passed through untouched and comes back in the decision message the bridge sends to the agent:
 #   "[charm-approval] approval_id=<approval_ref> decision=yes|no"
 set -euo pipefail
-BRIDGE="${CHARM_BRIDGE_URL:-https://<BRIDGE_HOST>:8443}"
+BRIDGE="${CHARM_BRIDGE_URL:?set CHARM_BRIDGE_URL e.g. https://<BRIDGE_HOST>:8443}"
 curl --fail --silent --show-error \
   --cacert /etc/charm-bridge/tls/bridge.crt \
   -H "Authorization: Bearer ${CHARM_HOOK_TOKEN:?set CHARM_HOOK_TOKEN}" \

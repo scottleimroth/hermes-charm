@@ -7,6 +7,6 @@ device MACs, TLS fingerprints, signing private keys, usernames, home paths, or o
 personal info.
 
 - Example agents live in `bridge/agents.yaml` / `bridge/agents.mock.yaml` (Mail, Research, Coder, Home, Notes, Writer, Ops).
-- Example bridge URL default is `https://<BRIDGE_HOST>:8443` (or use `bridge.local`).
+- Example bridge URL default is `https://bridge.local:8443` (set your own `<BRIDGE_HOST>` at install / setup).
 - Generate your own OTA signing key with `python firmware/tools/sign_fw.py genkey` — never commit `*.pem`.
 - Port changes here only after scrubbing anything private out of the private setup.

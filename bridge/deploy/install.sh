@@ -1,21 +1,39 @@
 #!/usr/bin/env bash
 # Hermes charm bridge installer for the Raspberry Pi.
 # Run on the machine that will host the bridge (typically a Raspberry Pi):
-#   sudo bash deploy/install.sh            # install + enable, does not start
-#   sudo bash deploy/install.sh --start    # ...and start it
+#   sudo CHARM_BRIDGE_IP=<BRIDGE_HOST> bash deploy/install.sh
+#   sudo bash deploy/install.sh --bridge-ip <BRIDGE_HOST> --start
+# CHARM_BRIDGE_IP / --bridge-ip is required (IP or hostname for the TLS cert SAN).
 # Idempotent: never overwrites an existing env file, registry, or TLS key.
 # Does NOT touch reverse proxies, firewalls, or unrelated services.
 set -euo pipefail
 
 START=0
-[[ "${1:-}" == "--start" ]] && START=1
+BRIDGE_IP="${CHARM_BRIDGE_IP:-}"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --start) START=1 ;;
+    --bridge-ip) BRIDGE_IP="${2:-}"; shift ;;
+    --bridge-ip=*) BRIDGE_IP="${1#*=}" ;;
+    *) echo "unknown arg: $1 (want --start and/or --bridge-ip <host>)" >&2; exit 1 ;;
+  esac
+  shift
+done
 [[ $EUID -eq 0 ]] || { echo "run with sudo"; exit 1; }
+if [[ -z "$BRIDGE_IP" ]]; then
+  cat >&2 <<'ERR'
+error: bridge host/IP unset.
+  Set CHARM_BRIDGE_IP or pass --bridge-ip <ip-or-hostname>
+  Example: sudo CHARM_BRIDGE_IP=192.0.2.10 bash deploy/install.sh --start
+  (used as the TLS certificate SAN; hostname like bridge.local is fine)
+ERR
+  exit 1
+fi
 
 SRC="$(cd "$(dirname "$0")/.." && pwd)"          # .../bridge
 APP=/opt/charm-bridge
 ETC=/etc/charm-bridge
 ENVF=$ETC/charm-bridge.env
-BRIDGE_IP="${CHARM_BRIDGE_IP:-<BRIDGE_HOST>}"  # or use a hostname like bridge.local
 DEVICE_MAC="${CHARM_DEVICE_MAC:-aa:bb:cc:dd:ee:ff}"  # your ESP32 STA MAC
 
 echo "== user"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Load the Pi bridge settings onto the charm over USB without ever displaying the charm key, then
-verify end to end (the operator's PC; needs `ssh <BRIDGE_HOST>` with passwordless sudo, pyserial, firmware >= 1.0.4).
+"""Load the bridge settings onto the charm over USB without ever displaying the charm key, then
+verify end to end (the operator's PC; needs SSH to `<BRIDGE_HOST>` with passwordless sudo, pyserial, firmware >= 1.0.4).
 
   1. reads CHARM_CLIENT_TOKEN from /etc/charm-bridge/charm-bridge.env over ssh into memory only
   2. checks the live bridge cert against the expected SHA-256 before using the key anywhere
@@ -37,8 +37,8 @@ def live_fp(host, port):
     return hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest()
 
 
-def fetch_key():
-    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "<BRIDGE_HOST>",
+def fetch_key(ssh_host):
+    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", ssh_host,
            "sudo -n sed -n 's/^CHARM_CLIENT_TOKEN=//p' /etc/charm-bridge/charm-bridge.env"]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
     if r.returncode != 0:
@@ -84,10 +84,15 @@ def main():
     ap.add_argument("--url", required=True)
     ap.add_argument("--fp", required=True)
     ap.add_argument("--port", default="COM8")
+    ap.add_argument("--ssh-host", default=os.environ.get("CHARM_BRIDGE_SSH_HOST", ""),
+                    help="SSH host for the bridge machine (or set CHARM_BRIDGE_SSH_HOST)")
     ap.add_argument("--test-agent", default="")
     ap.add_argument("--stream", type=float, default=150.0, help="seconds of serial to keep after joining")
     ap.add_argument("--log", default="bridge-log-104.txt", help="sanitised serial log file")
     a = ap.parse_args()
+    if not a.ssh_host:
+        print("STOP: set --ssh-host or CHARM_BRIDGE_SSH_HOST to your <BRIDGE_HOST> (e.g. bridge.local)")
+        return 1
 
     spec = importlib.util.spec_from_file_location("set_wifi", os.path.join(HERE, "set-wifi.py"))
     sw = importlib.util.module_from_spec(spec)
@@ -100,11 +105,11 @@ def main():
         return 2
     print("bridge cert matches the expected SHA-256")
 
-    key = fetch_key()
+    key = fetch_key(a.ssh_host)
     if not key or len(key) < 24:
-        print("STOP: could not read a usable CHARM_CLIENT_TOKEN from the Pi")
+        print("STOP: could not read a usable CHARM_CLIENT_TOKEN from the bridge host")
         return 2
-    print("charm key read from the Pi into memory (not shown)")
+    print("charm key read from the bridge host into memory (not shown)")
     clean = sw.Redactor([key])
     bridge = Bridge(a.url, a.fp, key)
     st, _ = bridge.req("GET", "/v1/agents")
